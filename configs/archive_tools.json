@@ -1,0 +1,27 @@
+{
+  "tools": [
+    {
+      "name": "create_zip",
+      "description": "Put the attached files together into one ZIP archive",
+      "type": "builtin",
+      "builtin": "create_zip",
+      "accepts": ["*"],
+      "files": "all_files",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string", "description": "name of the zip file without extension", "default": "files"}
+        }
+      }
+    },
+    {
+      "name": "extract_archive",
+      "description": "Unpack a ZIP, TAR, GZ or 7z archive and return the files inside it",
+      "type": "builtin",
+      "builtin": "extract_archive",
+      "accepts": [".zip", ".tar", ".tgz", ".gz", ".7z", ".tar.gz", ".bz2", ".xz"],
+      "files": "per_file",
+      "parameters": {"type": "object", "properties": {}}
+    }
+  ]
+}

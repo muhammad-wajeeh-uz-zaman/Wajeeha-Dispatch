@@ -1,0 +1,24 @@
+{
+  "tools": [
+    {
+      "name": "image_convert",
+      "description": "Convert an image to another format such as PNG, JPG, WebP, BMP, GIF or TIFF",
+      "type": "builtin",
+      "builtin": "image_convert",
+      "accepts": [".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif", ".tif", ".tiff", ".ico"],
+      "files": "per_file",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "format": {"type": "string", "description": "target image format", "enum": ["png", "jpg", "jpeg", "webp", "bmp", "gif", "tiff"], "default": "png"},
+          "quality": {"type": "integer", "description": "quality for JPG and WebP, 1 to 100", "minimum": 1, "maximum": 100, "default": 90}
+        },
+        "required": ["format"]
+      },
+      "examples": [
+        {"request": "convert this picture to jpg", "arguments": {"format": "jpg"}},
+        {"request": "make it a webp with quality 80", "arguments": {"format": "webp", "quality": 80}}
+      ]
+    }
+  ]
+}

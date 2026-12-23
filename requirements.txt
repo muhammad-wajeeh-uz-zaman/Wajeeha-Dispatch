@@ -1,0 +1,4 @@
+Pillow>=10.0          # image tools (convert, icon)
+pypdf>=4.0            # PDF text extraction
+keyring>=24.0         # store passwords in the OS keychain (falls back to a protected file)
+# py7zr>=0.21         # optional: 7z archives

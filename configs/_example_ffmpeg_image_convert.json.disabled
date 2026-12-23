@@ -1,0 +1,23 @@
+{
+  "_comment": "Example: do image conversion with ffmpeg instead of the built-in Pillow tool. To use it: put ffmpeg.exe in the tools folder, rename this file to ffmpeg_image_convert.json, and either delete image_conversion.json or give one of the two tools a different name/description (two tools with the same job confuse the AI).",
+  "name": "ffmpeg_image_convert",
+  "description": "Convert an image to another format such as PNG, JPG, WebP, BMP, GIF or TIFF using ffmpeg",
+  "type": "exe",
+  "exec": {"windows": "ffmpeg.exe", "darwin": "ffmpeg", "linux": "ffmpeg"},
+  "allow_path": true,
+  "args": ["-hide_banner", "-loglevel", "error", "-y", "-i", "{input}", "-frames:v", "1", "{output_dir}/{stem}.{format}"],
+  "accepts": [".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif", ".tif", ".tiff", ".ico"],
+  "files": "per_file",
+  "timeout": 120,
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "format": {"type": "string", "description": "target image format", "enum": ["png", "jpg", "jpeg", "webp", "bmp", "gif", "tiff"], "default": "png"}
+    },
+    "required": ["format"]
+  },
+  "examples": [
+    {"request": "convert this picture to jpg", "arguments": {"format": "jpg"}},
+    {"request": "make it a webp", "arguments": {"format": "webp"}}
+  ]
+}
