@@ -36,7 +36,7 @@ Email in → job queue → **the AI picks the tool** → tool runs → results e
 
 <p align="center">
   <img
-    src="images/Tool.png"
+    src="images/Tool.PNG"
     alt="WajeehaDispatch Tool"
     width="100%"
   />
